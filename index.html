@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>The Wedding of Ridho & Bilqis</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            /* Palet Estetik: Dusty Rose, Champagne Gold, Ivory & Deep Plum (Tanpa Hijau) */
+            --bg-ivory: #FCF7F5;
+            --bg-blush: #F6E8E4;
+            --card-white: #FFFFFF;
+            --primary-plum: #4A2535;     /* Deep Plum elegan untuk teks utama & aksen */
+            --accent-rose: #B76E79;      /* Rose Gold / Dusty Rose */
+            --accent-gold: #C8A464;      /* Champagne Gold */
+            --text-dark: #3B2830;
+            --text-muted: #7C666E;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #2B161F; /* Latar luar saat dibuka di laptop */
+            color: var(--text-dark);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Bingkai Layar Mobile agar tetap rapi di HP maupun Laptop */
+        .app-frame {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            background-color: var(--bg-ivory);
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* ================= LEMBARAN (SLIDES) ================= */
+        .sheet {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 35px 22px 100px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at top right, #FBECE8 0%, var(--bg-ivory) 55%, #F4E6E2 100%);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(30px) scale(0.98);
+            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.6s;
+        }
+
+        .sheet.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            z-index: 2;
+        }
+
+        /* Bingkai Garis Tipis Emas di tiap lembar */
+        .sheet-inner {
+            width: 100%;
+            min-height: 100%;
+            border: 1px solid rgba(200, 164, 100, 0.45);
+            border-radius: 24px;
+            padding: 28px 18px;
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* ================= LEMBAR 1: COVER ================= */
+        #sheet-0 {
+            padding: 0;
+            background: linear-gradient(rgba(74, 37, 53, 0.68), rgba(74, 37, 53, 0.82)),
+                        url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80') center/cover no-repeat;
+            color: #fff;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .cover-content {
+            padding: 30px 25px;
+            border: 1px solid rgba(200, 164, 100, 0.5);
+            border-radius: 200px 200px 24px 24px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(6px);
+            width: 88%;
+            max-width: 360px;
+        }
+
+        .cover-subtitle {
+            font-size: 0.72rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-gold);
+            margin-bottom: 12px;
+        }
+
+        .cover-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.4rem;
+            font-weight: 400;
+            line-height: 1.15;
+            margin-bottom: 8px;
+        }
+
+        .cover-date {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            letter-spacing: 2px;
+            margin-bottom: 28px;
+            color: #F6E8E4;
+        }
+
+        .guest-box {
+            background: rgba(255, 255, 255, 0.14);
+            padding: 12px 16px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(200, 164, 100, 0.35);
+        }
+
+        .guest-box p {
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .guest-box h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            color: var(--accent-gold);
+            margin-top: 4px;
+        }
+
+        .btn-open {
+            background: linear-gradient(135deg, var(--accent-gold), var(--accent-rose));
+            color: #fff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(183, 110, 121, 0.45);
+            transition: transform 0.3s;
+        }
+
+        .btn-open:hover {
+            transform: scale(1.04);
+        }
+
+        /* ================= TIPOGRAFI UMUM ================= */
+        .tag-title {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-rose);
+            margin-bottom: 4px;
+        }
+
+        .sheet-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.6rem;
+            color: var(--primary-plum);
+            line-height: 1.2;
+        }
+
+        .gold-line {
+            width: 70px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--accent-gold), transparent);
+            margin: 10px auto 20px;
+        }
+
+        /* ================= LEMBAR 2: AYAT ================= */
+        .arabic-bismillah {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--accent-rose);
+            margin-bottom: 12px;
+        }
+
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: var(--primary-plum);
+            margin: 15px 0;
+        }
+
+        /* ================= LEMBAR 3: MEMPELAI ================= */
+        .couple-card {
+            width: 100%;
+            background: var(--card-white);
+            border-radius: 18px;
+            padding: 18px 15px;
+            box-shadow: 0 6px 20px rgba(74, 37, 53, 0.06);
+            border: 1px solid rgba(183, 110, 121, 0.2);
+        }
+
+        .monogram {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            background: linear-gradient(135deg, var(--bg-blush), #fff);
+            border: 2px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Great Vibes', cursive;
+            font-size: 2rem;
+            color: var(--primary-plum);
+        }
+
+        .couple-nickname {
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.9rem;
+            color: var(--accent-rose);
+            line-height: 1.1;
+        }
+
+        .couple-fullname {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-plum);
+            margin: 4px 0;
+        }
+
+        .couple-parents {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .amp {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin: 6px 0;
+        }
+
+        /* ================= LEMBAR 4: LOVE STORY ================= */
+        .timeline {
+            width: 100%;
+            text-align: left;
+            border-left: 2px solid var(--accent-gold);
+            padding-left: 18px;
+            margin-top: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
+            background: var(--card-white);
+            padding: 14px;
+            border-radius: 14px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 15px rgba(74, 37, 53, 0.05);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 18px;
+            width: 12px;
+            height: 12px;
+            background: var(--accent-rose);
+            border: 2px solid #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 0 2px var(--accent-gold);
+        }
+
+        .timeline-year {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--accent-rose);
+            letter-spacing: 1px;
+        }
+
+        .timeline-item h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.15rem;
+            color: var(--primary-plum);
+            margin: 2px 0 4px;
+        }
+
+        .timeline-item p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* ================= LEMBAR 5: ACARA & PETA ================= */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 16px;
+            width: 100%;
+        }
+
+        .cd-box {
+            flex: 1;
+            background: var(--primary-plum);
+            color: #fff;
+            padding: 8px 4px;
+            border-radius: 12px;
+            border-bottom: 3px solid var(--accent-gold);
+        }
+
+        .cd-box span {
+            display: block;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+        }
+
+        .cd-box small {
+            font-size: 0.62rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #F6E8E4;
+        }
+
+        .event-box {
+            width: 100%;
+            background: var(--card-white);
+            padding: 15px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            border-top: 3px solid var(--accent-rose);
+            box-shadow: 0 4px 15px rgba(74, 37, 53, 0.05);
+        }
+
+        .event-box h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            color: var(--primary-plum);
+            margin-bottom: 6px;
+        }
+
+        .event-box p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin: 3px 0;
+        }
+
+        .event-box i {
+            color: var(--accent-rose);
+            margin-right: 6px;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            padding: 9px 20px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, var(--primary-plum), var(--accent-rose));
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.78rem;
+            font-weight: 500;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* ================= LEMBAR 6: GALERI & AMPLOP ================= */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            width: 100%;
+            margin-bottom: 18px;
+        }
+
+        .gallery-grid img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 10px rgba(74, 37, 53, 0.1);
+        }
+
+        .bank-card {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-plum), #6B364B);
+            color: #fff;
+            padding: 16px;
+            border-radius: 16px;
+            text-align: left;
+            position: relative;
+            margin-bottom: 10px;
+            box-shadow: 0 6px 18px rgba(74, 37, 53, 0.2);
+        }
+
+        .bank-card small {
+            font-size: 0.7rem;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .bank-card h4 {
+            font-size: 1.15rem;
+            letter-spacing: 2px;
+            margin: 6px 0 2px;
+        }
+
+        .bank-card p {
+            font-size: 0.78rem;
+            opacity: 0.9;
+        }
+
+        .btn-copy {
+            position: absolute;
+            right: 14px;
+            bottom: 14px;
+            background: var(--accent-gold);
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 14px;
+            font-size: 0.7rem;
+            cursor: pointer;
+        }
+
+        /* ================= LEMBAR 7: RSVP ================= */
+        .rsvp-form {
+            width: 100%;
+            text-align: left;
+        }
+
+        .rsvp-form input,
+        .rsvp-form select,
+        .rsvp-form textarea {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(183, 110, 121, 0.35);
+            border-radius: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            background: #fff;
+            outline: none;
+        }
+
+        .wishes-list {
+            width: 100%;
+            max-height: 150px;
+            overflow-y: auto;
+            margin-top: 14px;
+            text-align: left;
+        }
+
+        .wish-item {
+            background: #fff;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            border-left: 3px solid var(--accent-rose);
+        }
+
+        .wish-item h5 {
+            font-size: 0.78rem;
+            color: var(--primary-plum);
+        }
+
+        .wish-item span {
+            font-size: 0.65rem;
+            background: var(--bg-blush);
+            color: var(--accent-rose);
+            padding: 2px 6px;
+            border-radius: 8px;
+            margin-left: 4px;
+        }
+
+        .wish-item p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        /* ================= NAVIGASI BAWAH ================= */
+        .bottom-nav {
+            position: absolute;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            background: rgba(74, 37, 53, 0.94);
+            backdrop-filter: blur(8px);
+            border-radius: 30px;
+            padding: 8px 10px;
+            display: none;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 20;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        .nav-item {
+            color: #DFC7C1;
+            font-size: 0.62rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+            transition: color 0.3s, transform 0.3s;
+            padding: 4px 6px;
+        }
+
+        .nav-item i {
+            font-size: 1rem;
+        }
+
+        .nav-item.active {
+            color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        /* Tombol Musik Floating */
+        .music-btn {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--accent-rose);
+            color: #fff;
+            border: 2px solid #fff;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 25;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .music-btn.playing i {
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-frame">
+        <!-- AUDIO: Teman Hidup - Tulus (letakkan file teman-hidup.mp3 di folder yang sama) -->
+        <audio id="bgMusic" loop>
+            <source src="teman-hidup.mp3" type="audio/mpeg">
+        </audio>
+
+        <!-- Tombol Musik -->
+        <div class="music-btn" id="musicBtn" onclick="toggleMusic()" title="Teman Hidup - Tulus">
+            <i class="fas fa-compact-disc"></i>
+        </div>
+
+        <!-- ================= LEMBAR 1: COVER ================= -->
+        <div class="sheet active" id="sheet-0">
+            <div class="cover-content">
+                <p class="cover-subtitle">The Wedding Of</p>
+                <h1 class="cover-title">Ridho &amp; Bilqis</h1>
+                <p class="cover-date">26 . 12 . 2026</p>
+
+                <div class="guest-box">
+                    <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                    <h3 id="guestName">Tamu Undangan</h3>
+                </div>
+
+                <button class="btn-open" onclick="openInvitation()">
+                    <i class="fas fa-envelope-open"></i> Buka Undangan
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= LEMBAR 2: AYAT ================= -->
+        <div class="sheet" id="sheet-1">
+            <div class="sheet-inner">
+                <p class="tag-title">Assalamu'alaikum Wr. Wb.</p>
+                <div class="gold-line"></div>
+                <p class="arabic-bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+                <p class="quote-text">
+                    "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang."
+                </p>
+                <p style="font-size: 0.8rem; font-weight: 600; color: var(--accent-rose);">(QS. Ar-Rum: 21)</p>
+                <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 20px; line-height: 1.6;">
+                    Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri hari bahagia pernikahan kami.
+                </p>
+                <button class="btn-action" style="margin-top: 24px;" onclick="goToSheet(2)">
+                    Lihat Mempelai <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= LEMBAR 3: MEMPELAI ================= -->
+        <div class="sheet" id="sheet-2">
+            <div class="sheet-inner">
+                <p class="tag-title">Bride &amp; Groom</p>
+                <h2 class="sheet-title">Kedua Mempelai</h2>
+                <div class="gold-line"></div>
+
+                <div class="couple-card">
+                    <div class="monogram">R</div>
+                    <div class="couple-nickname">Ridho</div>
+                    <div class="couple-fullname">Muhammad Ridho Husayini</div>
+                    <p class="couple-parents">Putra tercinta dari<br><strong>Bapak...</strong> &amp; <strong>Ibu...</strong></p>
+                </div>
+
+                <div class="amp">&amp;</div>
+
+                <div class="couple-card">
+                    <div class="monogram">B</div>
+                    <div class="couple-nickname">Bilqis</div>
+                    <div class="couple-fullname">Bilqis Maulika Asaid</div>
+                    <p class="couple-parents">Putri tercinta dari<br><strong>Bapak...</strong> &amp; <strong>Ibu...</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= LEMBAR 4: LOVE STORY ================= -->
+        <div class="sheet" id="sheet-3">
+            <div class="sheet-inner">
+                <p class="tag-title">Our Journey</p>
+                <h2 class="sheet-title">Kisah Cinta</h2>
+                <div class="gold-line"></div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-year">2022 • Awal Bertemu</span>
+                        <h4>Pertemuan Pertama</h4>
+                        <p>Berawal dari perkenalan sederhana yang kemudian menumbuhkan rasa nyaman dan doa yang sama.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2024 • Komitmen</span>
+                        <h4>Menjalani Bersama</h4>
+                        <p>Saling belajar memahami, mendukung langkah satu sama lain, dan menumbuhkan keyakinan.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">2026 • Lamaran &amp; Akad</span>
+                        <h4>Menuju Halal</h4>
+                        <p>Atas restu kedua keluarga, kami memantapkan hati untuk melangkah ke jenjang pernikahan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= LEMBAR 5: ACARA & PETA ================= -->
+        <div class="sheet" id="sheet-4">
+            <div class="sheet-inner">
+                <p class="tag-title">Save The Date</p>
+                <h2 class="sheet-title">Waktu &amp; Tempat</h2>
+                <div class="gold-line"></div>
+
+                <div class="countdown">
+                    <div class="cd-box"><span id="days">00</span><small>Hari</small></div>
+                    <div class="cd-box"><span id="hours">00</span><small>Jam</small></div>
+                    <div class="cd-box"><span id="minutes">00</span><small>Menit</small></div>
+                    <div class="cd-box"><span id="seconds">00</span><small>Detik</small></div>
+                </div>
+
+                <div class="event-box">
+                    <h4>Akad Nikah</h4>
+                    <p><i class="far fa-calendar-alt"></i> Sabtu, 26 Desember 2026</p>
+                    <p><i class="far fa-clock"></i> 08.00 - 10.00 WIB</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Kediaman Mempelai Wanita</p>
+                </div>
+
+                <div class="event-box">
+                    <h4>Resepsi Pernikahan</h4>
+                    <p><i class="far fa-calendar-alt"></i> Sabtu, 26 Desember 2026</p>
+                    <p><i class="far fa-clock"></i> 11.00 - 16.00 WIB</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Sholeh Iskandar No.5, RT.02/RW.12, Cibadak, Tanah Sareal, Kota Bogor, Jawa Barat 16160 </p>
+                    <a href="https://maps.app.goo.gl/vtEVuw6MyuSBp3JFA?g_st=ac/?q=Sukadiri,+Tangerang,+Banten" target="_blank" class="btn-action">
+                        <i class="fas fa-map-marked-alt"></i> Buka Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= LEMBAR 6: GALERI & AMPLOP ================= -->
+        <div class="sheet" id="sheet-5">
+            <div class="sheet-inner">
+                <p class="tag-title">Moments &amp; Gift</p>
+                <h2 class="sheet-title">Galeri &amp; Tanda Kasih</h2>
+                <div class="gold-line"></div>
+
+                <div class="gallery-grid">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=400&q=80" alt="Foto 1">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=400&q=80" alt="Foto 2">
+                </div>
+
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">
+                    Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika berkenan memberi tanda kasih, dapat melalui:
+                </p>
+
+                <div class="bank-card">
+                    <small>Bank BCA</small>
+                    <h4 id="rek1">1234567890</h4>
+                    <p>a.n Muhammad Ridho Husayini</p>
+                    <button class="btn-copy" onclick="copyText('1234567890')"><i class="far fa-copy"></i> Salin</button>
+                </div>
+
+                <div class="bank-card">
+                    <small>Bank Mandiri</small>
+                    <h4 id="rek2">0987654321</h4>
+                    <p>a.n Bilqis Maulika Asaid</p>
+                    <button class="btn-copy" onclick="copyText('0987654321')"><i class="far fa-copy"></i> Salin</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= LEMBAR 7: RSVP & DOA ================= -->
+        <div class="sheet" id="sheet-6">
+            <div class="sheet-inner">
+                <p class="tag-title">Wishes &amp; RSVP</p>
+                <h2 class="sheet-title">Doa &amp; Ucapan</h2>
+                <div class="gold-line"></div>
+
+                <form class="rsvp-form" onsubmit="submitWish(event)">
+                    <input type="text" id="senderName" placeholder="Nama Lengkap" required>
+                    <select id="attendance" required>
+                        <option value="Hadir">InsyaAllah Hadir</option>
+                        <option value="Ragu">Masih Ragu</option>
+                        <option value="Tidak Hadir">Belum Bisa Hadir</option>
+                    </select>
+                    <textarea id="wishMessage" rows="2" placeholder="Tuliskan doa terbaik untuk Ridho & Bilqis..." required></textarea>
+                    <button type="submit" class="btn-action" style="width: 100%; justify-content: center;">
+                        <i class="fas fa-paper-plane"></i> Kirim Ucapan
+                    </button>
+                </form>
+
+                <div class="wishes-list" id="wishesList">
+                    <div class="wish-item">
+                        <h5>Sahabat <span class="badge">Hadir</span></h5>
+                        <p>Selamat Ridho &amp; Bilqis! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= NAVIGASI BAWAH ================= -->
+        <nav class="bottom-nav" id="bottomNav">
+            <div class="nav-item active" onclick="goToSheet(1)"><i class="fas fa-quran"></i><span>Ayat</span></div>
+            <div class="nav-item" onclick="goToSheet(2)"><i class="fas fa-heart"></i><span>Mempelai</span></div>
+            <div class="nav-item" onclick="goToSheet(3)"><i class="fas fa-book-open"></i><span>Kisah</span></div>
+            <div class="nav-item" onclick="goToSheet(4)"><i class="fas fa-calendar-check"></i><span>Acara</span></div>
+            <div class="nav-item" onclick="goToSheet(5)"><i class="fas fa-gift"></i><span>Galeri</span></div>
+            <div class="nav-item" onclick="goToSheet(6)"><i class="fas fa-comment-dots"></i><span>RSVP</span></div>
+        </nav>
+    </div>
+
+    <script>
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        const bottomNav = document.getElementById('bottomNav');
+        let isPlaying = false;
+
+        // Ambil nama tamu dari URL (?to=Nama+Tamu)
+        const urlParams = new URLSearchParams(window.location.search);
+        const guest = urlParams.get('to');
+        if (guest) {
+            document.getElementById('guestName').innerText = guest;
+        }
+
+        function openInvitation() {
+            goToSheet(1);
+            bottomNav.style.display = 'flex';
+            musicBtn.style.display = 'flex';
+            playMusic();
+        }
+
+        function goToSheet(index) {
+            const sheets = document.querySelectorAll('.sheet');
+            const navItems = document.querySelectorAll('.nav-item');
+
+            sheets.forEach(s => s.classList.remove('active'));
+            document.getElementById('sheet-' + index).classList.add('active');
+
+            navItems.forEach((item, i) => {
+                item.classList.toggle('active', i === index - 1);
+            });
+        }
+
+        function playMusic() {
+            bgMusic.play().then(() => {
+                isPlaying = true;
+                musicBtn.classList.add('playing');
+            }).catch(() => {
+                console.log("Pastikan file teman-hidup.mp3 berada di folder yang sama.");
+            });
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.classList.remove('playing');
+                isPlaying = false;
+            } else {
+                playMusic();
+            }
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Nomor rekening berhasil disalin: ' + text);
+            });
+        }
+
+        // Countdown
+        const targetDate = new Date("December 26, 2026 08:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const dist = targetDate - now;
+            if (dist < 0) return;
+
+            document.getElementById("days").innerText = String(Math.floor(dist / (1000 * 60 * 60 * 24))).padStart(2, '0');
+            document.getElementById("hours").innerText = String(Math.floor((dist % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60))).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(Math.floor((dist % (1000 * 60 * 60)) / (1000 * 60))).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(Math.floor((dist % (1000 * 60)) / 1000)).padStart(2, '0');
+        }, 1000);
+
+        // Kirim Ucapan
+        function submitWish(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value;
+            const status = document.getElementById('attendance').value;
+            const msg = document.getElementById('wishMessage').value;
+
+            const div = document.createElement('div');
+            div.className = 'wish-item';
+            div.innerHTML = `<h5>${name} <span>${status}</span></h5><p>${msg}</p>`;
+            document.getElementById('wishesList').prepend(div);
+
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
